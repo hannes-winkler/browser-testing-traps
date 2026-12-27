@@ -1,0 +1,13 @@
+{
+  "name": "browser-testing-traps",
+  "displayName": "Browser Testing Traps",
+  "description": "How a live web page fools Claude into a wrong result, and how to rule each trap out",
+  "author": {
+    "name": "Hannes Winkler",
+    "url": "https://github.com/hannes-winkler"
+  },
+  "homepage": "https://github.com/hannes-winkler/browser-testing-traps",
+  "repository": "https://github.com/hannes-winkler/browser-testing-traps",
+  "license": "MIT",
+  "keywords": ["browser", "testing", "debugging", "css", "accessibility", "chrome", "devtools", "headless"]
+}

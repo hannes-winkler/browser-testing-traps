@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "browser-testing-traps",
+  "description": "How a live web page fools Claude into a wrong result, and how to rule each trap out",
+  "owner": {
+    "name": "Hannes Winkler",
+    "url": "https://github.com/hannes-winkler"
+  },
+  "plugins": [
+    {
+      "name": "browser-testing-traps",
+      "source": "./"
+    }
+  ]
+}
