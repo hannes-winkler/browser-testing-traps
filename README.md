@@ -2,12 +2,12 @@
 
 **How a live web page fools Claude into a wrong result, and how to rule each trap out.**
 
-When an AI agent checks a page in a real browser, its mistakes rarely look like mistakes. The script runs, the numbers are plausible, and the conclusion is wrong. This is a skill for Claude Code and other agents that lists such cases, each with its fix. They come from work on real websites, where they produced convincing false results.
+When an AI agent checks a page in a real browser, its mistakes rarely look like mistakes. The script runs, the numbers are plausible, and the conclusion is wrong. This skill for Claude Code and other agents lists such cases, each with its fix.
 
 Three examples:
 
 - **An animation looks stuck.** The tab says it is visible and focused, but its window is behind another one, so the browser draws about two frames a second. Nothing is wrong with the animation.
-- **A search for a CSS rule finds nothing.** Every style rule now has a `cssRules` list, empty but truthy, so the usual recursive walk skips all of them without an error.
+- **A search for a CSS rule finds nothing.** Every style rule now has a `cssRules` list of its own, and even an empty one counts as true. So the usual recursive walk skips every rule, without an error.
 - **A phone-sized iframe says that a hover style applies on phones.** An iframe narrows the width, but `hover` and `pointer` still describe the desktop's mouse.
 
 ## Install
@@ -24,9 +24,9 @@ In [other agents](https://github.com/vercel-labs/skills) that read `SKILL.md`, s
 npx skills add hannes-winkler/browser-testing-traps
 ```
 
-It has been tested in Claude Code only.
+So far the skill has been tested in Claude Code only.
 
-The plugin is text only. It runs nothing, has no dependencies and sends nothing anywhere.
+The plugin is text only, with no hooks and no dependencies, and it sends nothing anywhere. The skill gives Claude a short check to run in the page you are testing.
 
 ## Use
 
@@ -56,17 +56,15 @@ To add what only your project knows, write it into `.claude/skill-notes/browser-
 
 ## How far to trust it
 
+These cases come from my own work on websites with Claude Code. Claude did much of the measuring and writing, and I decided what was worth keeping.
+
 Many entries name the date and the browser version they were measured with, most of them Chrome on Windows. Browsers change, so an entry can go out of date. If one no longer holds, please [open an issue](https://github.com/hannes-winkler/browser-testing-traps/issues).
 
-Claude knows part of this by itself. In December 2026, Claude Sonnet 5.6 was asked about eight of the traps, three times each. With the skill installed every answer was right. Without it, six traps gave no trouble, one was answered wrongly twice and one every time. Five of the questions stand in [`evals/`](evals). They ask directly. How often the skill helps when nobody suspects a trap has not been measured.
+Claude knows part of this by itself. In December 2026, Claude Sonnet 5.6 was asked about eight of the traps, three times each. With the skill installed every answer was right. Without it, six traps gave no trouble, one was answered wrongly twice and one every time. Five of the questions are in [`evals/`](evals). Each question describes the odd result, so the numbers do not show how often the skill helps when nobody suspects a trap.
 
 ## Contributing
 
 New traps and corrections are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says what an entry needs.
-
-## How it was made
-
-Hannes Winkler collected these cases while building and testing websites with Claude Code. Claude wrote most of the text and ran most of the measurements.
 
 ## License
 
